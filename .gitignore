@@ -1,0 +1,21 @@
+# Gradle and Kotlin
+.gradle/
+build/
+.kotlin/
+
+# Local configuration: the Android SDK path and the demo's ingest key
+local.properties
+
+# Firebase: names a real project, never committed
+google-services.json
+GoogleService-Info.plist
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# IDE
+.idea/
+*.iml
+.DS_Store

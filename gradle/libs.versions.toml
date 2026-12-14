@@ -1,0 +1,31 @@
+# Every version in the repository, the library's and the demo's.
+
+[versions]
+# Apps that use the library need this Kotlin or newer: a Kotlin/Native library cannot be read by
+# an older compiler (docs/sdk-kmp.md, "Versions").
+kotlin = "2.5.0"
+# The newest the Android Studio in use accepts. Android Studio refuses a project whose Android
+# Gradle plugin is newer than its own.
+agp = "9.4.1"
+mavenPublish = "0.37.0"
+
+# The two SDKs this library wraps. The iOS one is a Swift package, named by URL in
+# funnelbase-kmp/build.gradle.kts and by this exact version.
+funnelbaseAndroid = "0.5.0"
+funnelbaseIos = "0.4.0"
+
+androidCompileSdk = "36"
+androidMinSdk = "26"
+
+androidxStartup = "1.2.0"
+androidxActivity = "1.10.1"
+
+[libraries]
+funnelbase-android = { module = "com.funnel-base:funnelbase-android", version.ref = "funnelbaseAndroid" }
+androidx-startup = { module = "androidx.startup:startup-runtime", version.ref = "androidxStartup" }
+androidx-activity = { module = "androidx.activity:activity", version.ref = "androidxActivity" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
