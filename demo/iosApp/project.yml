@@ -1,0 +1,159 @@
+# The iOS app of the demo, as an xcodegen spec.
+#
+# The generated `TradeDemo.xcodeproj` is committed beside this file on purpose: whoever clones the
+# repo can open and build it without installing xcodegen, and this file stays the thing that is
+# actually edited. Regenerate with `xcodegen generate` from `demo/iosApp/` after changing it.
+#
+# Two targets, because push on Apple devices needs two processes: the app, which is a thin Swift
+# shell around the shared Compose screens, and a notification service extension that runs before
+# the banner appears. The extension cannot be Kotlin: it is the iOS SDK's own Swift class.
+
+name: TradeDemo
+
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: false
+
+packages:
+  # What the Kotlin framework needs linked beside it: the iOS SDK's Swift package, which the KMP
+  # library names. Written by `./gradlew :demo:shared:integrateLinkagePackage`, and regenerated
+  # by the same task when the SDK's version changes (demo/README.md, "The iOS app").
+  KotlinMultiplatformLinkedPackage:
+    path: KotlinMultiplatformLinkedPackage
+  # The same Swift package, named here for the one product Kotlin cannot use: the notification
+  # service extension's base class. The version is the one the KMP library names, so Xcode
+  # resolves a single copy of the SDK for the app and the extension.
+  Funnelbase:
+    url: https://github.com/Funnelbase/funnelbase-ios
+    exactVersion: 0.4.0
+
+configFiles:
+  Debug: Build.xcconfig
+  Release: Build.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # A phone app, like the other demos. Nothing here has an iPad layout.
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+    # The shared Kotlin code is built for Apple silicon simulators only (`iosSimulatorArm64`), so
+    # an Intel simulator slice has nothing to link.
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+targets:
+  TradeDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: TradeDemo
+    dependencies:
+      - package: KotlinMultiplatformLinkedPackage
+      - package: Funnelbase
+        product: Funnelbase
+      - target: TradeDemoNotificationService
+    # Builds the shared Kotlin code into `Shared.framework` before Swift compiles against it.
+    preBuildScripts:
+      - name: Build the shared Kotlin framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/../.."
+          ./gradlew :demo:shared:embedAndSignAppleFrameworkForXcode
+    settings:
+      base:
+        # The same application id as the Android half and the other demos: one product, and one
+        # app in the dashboard with an ingest key per platform.
+        PRODUCT_BUNDLE_IDENTIFIER: com.analytics.demo.trading
+        INFOPLIST_KEY_CFBundleDisplayName: Trade Demo
+        # Where the Gradle task above leaves the framework, and the framework itself. Static, so
+        # it is linked into the app and nothing is embedded.
+        FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: -framework Shared
+        # The Gradle task writes outside the build directory, which a sandboxed script may not.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    info:
+      path: TradeDemo/Info.plist
+      properties:
+        CFBundleDisplayName: Trade Demo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        # Dark only, like the shared theme, so the keyboard, the alerts and the status bar match.
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # Compose Multiplatform draws at the display's full refresh rate, which iOS allows on a
+        # phone only with this.
+        CADisableMinimumFrameDurationOnPhone: true
+        # A push that arrives while the app is not in the foreground is still handed to the
+        # notification service extension; this is what lets it be woken for one.
+        UIBackgroundModes:
+          - remote-notification
+        ITSAppUsesNonExemptEncryption: false
+        # The local stack speaks plain http. This covers loopback and .local only, so a release
+        # build pointed at a real endpoint gains nothing from it.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # The two settings the app reads at runtime, substituted from Build.xcconfig. Nothing is
+        # baked into the source, and a blank key is a blank string here rather than a missing key.
+        AnalyticsApiKey: $(ANALYTICS_API_KEY)
+        AnalyticsEndpoint: $(ANALYTICS_ENDPOINT)
+    # The app group is what lets the extension's receipt reach the app's upload queue, and
+    # aps-environment is what lets the app register with APNs at all. Both need a real developer
+    # team to sign for a device; a simulator build needs no team and no profile.
+    entitlements:
+      path: TradeDemo/TradeDemo.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.analytics.demo.trading
+        aps-environment: development
+
+  TradeDemoNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TradeDemoNotificationService
+    dependencies:
+      - package: Funnelbase
+        product: FunnelbaseNotificationService
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.analytics.demo.trading.NotificationService
+    info:
+      path: TradeDemoNotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: Trade Demo Notifications
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+        # The extension has transport-security rules of its own, and it is the process that
+        # fetches a campaign's image.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    entitlements:
+      path: TradeDemoNotificationService/TradeDemoNotificationService.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.analytics.demo.trading
+
+schemes:
+  TradeDemo:
+    build:
+      targets:
+        TradeDemo: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

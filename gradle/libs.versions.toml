@@ -20,12 +20,48 @@ androidMinSdk = "26"
 androidxStartup = "1.2.0"
 androidxActivity = "1.10.1"
 
+# --- The demo only (demo/) ---
+# The library's own version, as the demo reads it from Maven Central when it is not building
+# against the source here (demo/README.md, "Released or local").
+funnelbaseKmp = "0.1.0"
+composeMultiplatform = "1.13.0"
+# Compose Multiplatform 1.13 is built on androidx that asks for compileSdk 37.1 or newer, so the
+# demo compiles against a newer platform than the library does.
+demoCompileSdk = "37"
+demoCompileSdkMinor = "2"
+demoTargetSdk = "36"
+navigationCompose = "2.10.0"
+lifecycle = "2.11.0"
+materialIcons = "1.7.3"
+kotlinxDatetime = "0.8.0"
+activityCompose = "1.12.4"
+googleServices = "4.4.2"
+
 [libraries]
 funnelbase-android = { module = "com.funnel-base:funnelbase-android", version.ref = "funnelbaseAndroid" }
 androidx-startup = { module = "androidx.startup:startup-runtime", version.ref = "androidxStartup" }
 androidx-activity = { module = "androidx.activity:activity", version.ref = "androidxActivity" }
 
+funnelbase-kmp = { module = "com.funnel-base:funnelbase-kmp", version.ref = "funnelbaseKmp" }
+# Push through Firebase on Android: one messaging service, from the Android SDK's own repository.
+funnelbase-android-fcm = { module = "com.funnel-base:funnelbase-android-fcm", version.ref = "funnelbaseAndroid" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMultiplatform" }
+navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "materialIcons" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+# Reads google-services.json into the Android app. Applied by :demo:androidApp only when that file
+# exists, so a clone without a Firebase project still builds.
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
