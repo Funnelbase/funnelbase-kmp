@@ -1,0 +1,546 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		13025DC8D95A2AE9D2B11BDB /* FunnelbaseNotificationService in Frameworks */ = {isa = PBXBuildFile; productRef = B2FA8F19DDAFCAF29610541F /* FunnelbaseNotificationService */; };
+		1458DE8C06FB8EEACE957660 /* Funnelbase in Frameworks */ = {isa = PBXBuildFile; productRef = 11E5473799960B287F7F4412 /* Funnelbase */; };
+		18D07DDB06816CAF542DBE74 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90DFCD213313A1585DEE8316 /* NotificationService.swift */; };
+		292EEB57CD2FE11969B44AF9 /* TradeDemoNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ACC0D7E62F151793D15D8B0D /* TradeDemoNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		30154DE2F18B714BE336355D /* PushSimulation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A365462E426DD689C042C391 /* PushSimulation.swift */; };
+		9657BD6F4FB5F622E1F417DE /* TradeDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55192AE00E5E73C37665F946 /* TradeDemoApp.swift */; };
+		B4FC8DF45A5328EBE8A4379A /* KotlinMultiplatformLinkedPackage in Frameworks */ = {isa = PBXBuildFile; productRef = E2FC96C788A25DD8EBBD7411 /* KotlinMultiplatformLinkedPackage */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C9A0E77191EAC44552B46D71 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 224CB7704168FCB9368F0C80 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F5ECC1E74A2B202B0677CB4;
+			remoteInfo = TradeDemoNotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		64C1F7581F11D410AC930E1B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				292EEB57CD2FE11969B44AF9 /* TradeDemoNotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1C69E396CB5901AA55D815A7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		35B4A6978CD0BFBE1C5AF3E0 /* KotlinMultiplatformLinkedPackage */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KotlinMultiplatformLinkedPackage; path = KotlinMultiplatformLinkedPackage; sourceTree = SOURCE_ROOT; };
+		55192AE00E5E73C37665F946 /* TradeDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeDemoApp.swift; sourceTree = "<group>"; };
+		62A58072C487478CB0C8411B /* TradeDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TradeDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		852BB26155430D4A9C23A1AA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		90DFCD213313A1585DEE8316 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		A365462E426DD689C042C391 /* PushSimulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushSimulation.swift; sourceTree = "<group>"; };
+		ACC0D7E62F151793D15D8B0D /* TradeDemoNotificationService.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TradeDemoNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C559846B305EEFB5283C7CD3 /* TradeDemoNotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TradeDemoNotificationService.entitlements; sourceTree = "<group>"; };
+		EF18BF2B99B78A843B7903A1 /* TradeDemo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TradeDemo.entitlements; sourceTree = "<group>"; };
+		"TEMP_24F6053D-4900-4655-AF90-0C26CD818BFE" /* Build.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Build.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		57FDF665D989D06529484FAC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13025DC8D95A2AE9D2B11BDB /* FunnelbaseNotificationService in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00EF9490887971B26A2C8FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4FC8DF45A5328EBE8A4379A /* KotlinMultiplatformLinkedPackage in Frameworks */,
+				1458DE8C06FB8EEACE957660 /* Funnelbase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04F2D63D2C2989DB37C86C28 /* TradeDemo */ = {
+			isa = PBXGroup;
+			children = (
+				852BB26155430D4A9C23A1AA /* Info.plist */,
+				A365462E426DD689C042C391 /* PushSimulation.swift */,
+				EF18BF2B99B78A843B7903A1 /* TradeDemo.entitlements */,
+				55192AE00E5E73C37665F946 /* TradeDemoApp.swift */,
+			);
+			path = TradeDemo;
+			sourceTree = "<group>";
+		};
+		0CC084C2D1E70A95462A9EE2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				62A58072C487478CB0C8411B /* TradeDemo.app */,
+				ACC0D7E62F151793D15D8B0D /* TradeDemoNotificationService.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		12B3EBFF9833B09987A2E3E5 /* TradeDemoNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				1C69E396CB5901AA55D815A7 /* Info.plist */,
+				90DFCD213313A1585DEE8316 /* NotificationService.swift */,
+				C559846B305EEFB5283C7CD3 /* TradeDemoNotificationService.entitlements */,
+			);
+			path = TradeDemoNotificationService;
+			sourceTree = "<group>";
+		};
+		88B9346A615DC35AB51EC76B = {
+			isa = PBXGroup;
+			children = (
+				89F94958D03CC45A653025C6 /* Packages */,
+				04F2D63D2C2989DB37C86C28 /* TradeDemo */,
+				12B3EBFF9833B09987A2E3E5 /* TradeDemoNotificationService */,
+				0CC084C2D1E70A95462A9EE2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		89F94958D03CC45A653025C6 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				35B4A6978CD0BFBE1C5AF3E0 /* KotlinMultiplatformLinkedPackage */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		"TEMP_28001E91-6236-4EAF-B5E4-366BA7B7E2A4" /* iosApp */ = {
+			isa = PBXGroup;
+			children = (
+				"TEMP_24F6053D-4900-4655-AF90-0C26CD818BFE" /* Build.xcconfig */,
+			);
+			path = iosApp;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0F5ECC1E74A2B202B0677CB4 /* TradeDemoNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A0BFE55DD3FB15832F75276 /* Build configuration list for PBXNativeTarget "TradeDemoNotificationService" */;
+			buildPhases = (
+				320BB74E9E524DF99B5FDBB7 /* Sources */,
+				57FDF665D989D06529484FAC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TradeDemoNotificationService;
+			packageProductDependencies = (
+				B2FA8F19DDAFCAF29610541F /* FunnelbaseNotificationService */,
+			);
+			productName = TradeDemoNotificationService;
+			productReference = ACC0D7E62F151793D15D8B0D /* TradeDemoNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		4AA35C70D2EF0A8AFA97763E /* TradeDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EB57AA976337D33F5E8708CE /* Build configuration list for PBXNativeTarget "TradeDemo" */;
+			buildPhases = (
+				C56B3D17AC7A7154038998BE /* Build the shared Kotlin framework */,
+				CE8D25C8764457C1319EF56B /* Sources */,
+				E00EF9490887971B26A2C8FD /* Frameworks */,
+				64C1F7581F11D410AC930E1B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FE82DB6F8D0311BF8C47693B /* PBXTargetDependency */,
+			);
+			name = TradeDemo;
+			packageProductDependencies = (
+				E2FC96C788A25DD8EBBD7411 /* KotlinMultiplatformLinkedPackage */,
+				11E5473799960B287F7F4412 /* Funnelbase */,
+			);
+			productName = TradeDemo;
+			productReference = 62A58072C487478CB0C8411B /* TradeDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		224CB7704168FCB9368F0C80 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0F5ECC1E74A2B202B0677CB4 = {
+						ProvisioningStyle = Automatic;
+					};
+					4AA35C70D2EF0A8AFA97763E = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 4D6505DADF637212E9903B3C /* Build configuration list for PBXProject "TradeDemo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 88B9346A615DC35AB51EC76B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */,
+				A7092AD22D77430CB04408D3 /* XCLocalSwiftPackageReference "KotlinMultiplatformLinkedPackage" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4AA35C70D2EF0A8AFA97763E /* TradeDemo */,
+				0F5ECC1E74A2B202B0677CB4 /* TradeDemoNotificationService */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C56B3D17AC7A7154038998BE /* Build the shared Kotlin framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build the shared Kotlin framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"$SRCROOT/../..\"\n./gradlew :demo:shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		320BB74E9E524DF99B5FDBB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18D07DDB06816CAF542DBE74 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE8D25C8764457C1319EF56B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30154DE2F18B714BE336355D /* PushSimulation.swift in Sources */,
+				9657BD6F4FB5F622E1F417DE /* TradeDemoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FE82DB6F8D0311BF8C47693B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F5ECC1E74A2B202B0677CB4 /* TradeDemoNotificationService */;
+			targetProxy = C9A0E77191EAC44552B46D71 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		16326C723B4691CAA7EB8F7D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_24F6053D-4900-4655-AF90-0C26CD818BFE" /* Build.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2C35FB0AA2278F6264A85307 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TradeDemo/TradeDemo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				INFOPLIST_FILE = TradeDemo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Trade Demo";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework Shared";
+				PRODUCT_BUNDLE_IDENTIFIER = com.analytics.demo.trading;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2D98BFA8443B6CC368D271C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TradeDemoNotificationService/TradeDemoNotificationService.entitlements;
+				INFOPLIST_FILE = TradeDemoNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.analytics.demo.trading.NotificationService;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		63AAC3914B32E038F6EE1BE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TradeDemoNotificationService/TradeDemoNotificationService.entitlements;
+				INFOPLIST_FILE = TradeDemoNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.analytics.demo.trading.NotificationService;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		68E04E5660940BB53A622CE0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TradeDemo/TradeDemo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				INFOPLIST_FILE = TradeDemo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Trade Demo";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework Shared";
+				PRODUCT_BUNDLE_IDENTIFIER = com.analytics.demo.trading;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		839EECD46C7B648C76D54A6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_24F6053D-4900-4655-AF90-0C26CD818BFE" /* Build.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4D6505DADF637212E9903B3C /* Build configuration list for PBXProject "TradeDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16326C723B4691CAA7EB8F7D /* Debug */,
+				839EECD46C7B648C76D54A6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8A0BFE55DD3FB15832F75276 /* Build configuration list for PBXNativeTarget "TradeDemoNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D98BFA8443B6CC368D271C8 /* Debug */,
+				63AAC3914B32E038F6EE1BE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EB57AA976337D33F5E8708CE /* Build configuration list for PBXNativeTarget "TradeDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C35FB0AA2278F6264A85307 /* Debug */,
+				68E04E5660940BB53A622CE0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A7092AD22D77430CB04408D3 /* XCLocalSwiftPackageReference "KotlinMultiplatformLinkedPackage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = KotlinMultiplatformLinkedPackage;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Funnelbase/funnelbase-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 0.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		11E5473799960B287F7F4412 /* Funnelbase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */;
+			productName = Funnelbase;
+		};
+		B2FA8F19DDAFCAF29610541F /* FunnelbaseNotificationService */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74F4F20D8F10CA91638AC39F /* XCRemoteSwiftPackageReference "funnelbase-ios" */;
+			productName = FunnelbaseNotificationService;
+		};
+		E2FC96C788A25DD8EBBD7411 /* KotlinMultiplatformLinkedPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KotlinMultiplatformLinkedPackage;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 224CB7704168FCB9368F0C80 /* Project object */;
+}

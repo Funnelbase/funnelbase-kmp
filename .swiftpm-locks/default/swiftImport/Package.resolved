@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "funnelbase-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Funnelbase/funnelbase-ios.git",
+      "state" : {
+        "revision" : "0ce1af693566632332cc07485ba1a6a970ee27ea",
+        "version" : "0.4.0"
+      }
+    }
+  ],
+  "version" : 2
+}

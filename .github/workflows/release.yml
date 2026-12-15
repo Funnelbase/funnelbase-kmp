@@ -1,0 +1,47 @@
+# A release: pushing a tag `v<version>` uploads the library to Maven Central, signed, and leaves
+# the deployment for a maintainer to publish in the Central Portal (RELEASING.md). Nothing here
+# can make a version public on its own; the portal's "Publish" is the irreversible step.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: upload to Maven Central
+    # A Mac: the iOS publications are built with Xcode's toolchain.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    environment: release
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the tag against the version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          published="$(sed -n 's/^VERSION_NAME=//p' gradle.properties)"
+          echo "tag=$tag VERSION_NAME=$published"
+          [ "$tag" = "$published" ]
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew :funnelbase-kmp:testAndroidHostTest :funnelbase-kmp:iosSimulatorArm64Test
+      # The configuration cache is off for the upload: the signing key arrives as a Gradle
+      # property, and a cache entry is no place for one.
+      - run: ./gradlew :funnelbase-kmp:publishToMavenCentral --no-configuration-cache
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" \
+            --notes "See CHANGELOG.md. Maven Central: com.funnel-base:funnelbase-kmp:${GITHUB_REF_NAME#v}"

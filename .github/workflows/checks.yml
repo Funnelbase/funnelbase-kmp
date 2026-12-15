@@ -1,5 +1,5 @@
-# The gate every pull request passes: the library's tests on both platforms and its Android build.
-# The iOS half needs Xcode, so it runs on a Mac.
+# The gate every pull request passes: the library's and the demo's tests on both platforms, and
+# the demo built as an Android app and an iOS app. The iOS half needs Xcode, so it runs on a Mac.
 name: checks
 
 on:
@@ -32,6 +32,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       # The runner sets ANDROID_HOME, which is all the build needs in place of local.properties.
       - run: ./gradlew --continue :funnelbase-kmp:testAndroidHostTest :funnelbase-kmp:assemble
+      # The demo, with no key and no Firebase project: what a fresh clone builds.
+      - run: ./gradlew --continue :demo:shared:testAndroidHostTest :demo:androidApp:assembleDebug
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -40,7 +42,7 @@ jobs:
           retention-days: 7
 
   ios:
-    name: ios tests
+    name: ios tests and demo build
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -50,7 +52,14 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v5
-      - run: ./gradlew :funnelbase-kmp:iosSimulatorArm64Test
+      - run: ./gradlew :funnelbase-kmp:iosSimulatorArm64Test :demo:shared:iosSimulatorArm64Test
+      # The iOS app as committed: the Xcode project builds the shared framework itself and
+      # resolves the iOS SDK's Swift package. No signing: a simulator build needs none.
+      - name: Build the demo iOS app
+        working-directory: demo/iosApp
+        run: |
+          xcodebuild -project TradeDemo.xcodeproj -scheme TradeDemo -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

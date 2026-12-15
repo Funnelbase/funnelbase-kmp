@@ -19,3 +19,7 @@ DerivedData/
 .idea/
 *.iml
 .DS_Store
+
+# The demo iOS app's real configuration: an ingest key (demo/iosApp/Config.example.xcconfig is
+# the committed template).
+demo/iosApp/Config.xcconfig
