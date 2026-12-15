@@ -1,15 +1,15 @@
 // swift-tools-version: 5.9
 import PackageDescription
 let package = Package(
-  name: "_funnelbase_kmp",
+  name: "com_funnel_base_funnelbase_kmp_0_1_0",
   platforms: [
     .iOS("16.0")
   ],
   products: [
     .library(
-      name: "_funnelbase_kmp",
+      name: "com_funnel_base_funnelbase_kmp_0_1_0",
       type: .none,
-      targets: ["_funnelbase_kmp"]
+      targets: ["com_funnel_base_funnelbase_kmp_0_1_0"]
     )
   ],
   dependencies: [
@@ -20,7 +20,7 @@ let package = Package(
   ],
   targets: [
     .target(
-      name: "_funnelbase_kmp",
+      name: "com_funnel_base_funnelbase_kmp_0_1_0",
       dependencies: [
         .product(
           name: "FunnelbaseObjC",

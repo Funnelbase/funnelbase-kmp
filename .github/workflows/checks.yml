@@ -34,6 +34,11 @@ jobs:
       - run: ./gradlew --continue :funnelbase-kmp:testAndroidHostTest :funnelbase-kmp:assemble
       # The demo, with no key and no Firebase project: what a fresh clone builds.
       - run: ./gradlew --continue :demo:shared:testAndroidHostTest :demo:androidApp:assembleDebug
+      # The same against the library's source in this pull request, which the default (the released
+      # library) does not exercise.
+      - run: ./gradlew --continue :demo:shared:testAndroidHostTest :demo:androidApp:assembleDebug
+        env:
+          FUNNELBASE_LOCAL_SDK: "true"
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -53,6 +58,9 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew :funnelbase-kmp:iosSimulatorArm64Test :demo:shared:iosSimulatorArm64Test
+      - run: ./gradlew :demo:shared:iosSimulatorArm64Test
+        env:
+          FUNNELBASE_LOCAL_SDK: "true"
       # The iOS app as committed: the Xcode project builds the shared framework itself and
       # resolves the iOS SDK's Swift package. No signing: a simulator build needs none.
       - name: Build the demo iOS app

@@ -13,13 +13,13 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "subpackages/_funnelbase_kmp")
+    .package(path: "subpackages/com_funnel_base_funnelbase_kmp_0_1_0")
   ],
   targets: [
     .target(
       name: "KotlinMultiplatformLinkedPackage",
       dependencies: [
-        .product(name: "_funnelbase_kmp", package: "_funnelbase_kmp")
+        .product(name: "com_funnel_base_funnelbase_kmp_0_1_0", package: "com_funnel_base_funnelbase_kmp_0_1_0")
       ]
     )
   ]
