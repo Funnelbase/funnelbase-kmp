@@ -94,8 +94,16 @@ builds against:
 
 | Value | Builds against |
 |---|---|
-| `true` (the default until the first release) | the library's source in this repository, `:funnelbase-kmp` |
-| `false` | the released library on Maven Central, `funnelbaseKmp` in `gradle/libs.versions.toml` |
+| unset or `false` (the default) | the released library on Maven Central, `funnelbaseKmp` in `gradle/libs.versions.toml` |
+| `true` | the library's source in this repository, `:funnelbase-kmp` |
+
+Android needs nothing more. The iOS app links the iOS SDK through
+`iosApp/KotlinMultiplatformLinkedPackage/`, which is committed for the released library; after
+switching either way, write it again before building in Xcode, and do not commit the local form:
+
+```bash
+XCODEPROJ_PATH=demo/iosApp/TradeDemo.xcodeproj ./gradlew :demo:shared:integrateLinkagePackage
+```
 
 To try an iOS SDK that is not released either, see "Working on both SDKs" in
 [docs/sdk-kmp.md](../docs/sdk-kmp.md).

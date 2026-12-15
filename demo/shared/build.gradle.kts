@@ -22,7 +22,7 @@ val localSdk: Boolean = run {
         ?.map(String::trim)
         ?.firstOrNull { it.startsWith("FUNNELBASE_LOCAL_SDK=") }
         ?.substringAfter('=')
-    (fromFile ?: providers.environmentVariable("FUNNELBASE_LOCAL_SDK").orNull ?: "true").toBoolean()
+    (fromFile ?: providers.environmentVariable("FUNNELBASE_LOCAL_SDK").orNull ?: "false").toBoolean()
 }
 logger.lifecycle(
     if (localSdk) ":demo:shared: building against the SDK's source here (FUNNELBASE_LOCAL_SDK)."

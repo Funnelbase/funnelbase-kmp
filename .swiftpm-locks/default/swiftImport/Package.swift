@@ -15,7 +15,7 @@ let package = Package(
   dependencies: [
     .package(path: "subpackages/_demo_shared"),
     .package(path: "subpackages/_funnelbase-kmp"),
-    .package(path: "subpackages/_funnelbase_kmp")
+    .package(path: "subpackages/com_funnel_base_funnelbase_kmp_0_1_0")
   ],
   targets: [
     .target(
@@ -23,7 +23,7 @@ let package = Package(
       dependencies: [
         .product(name: "_demo_shared", package: "_demo_shared"),
         .product(name: "_funnelbase-kmp", package: "_funnelbase-kmp"),
-        .product(name: "_funnelbase_kmp", package: "_funnelbase_kmp")
+        .product(name: "com_funnel_base_funnelbase_kmp_0_1_0", package: "com_funnel_base_funnelbase_kmp_0_1_0")
       ]
     )
   ]
