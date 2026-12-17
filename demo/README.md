@@ -43,6 +43,10 @@ open demo/iosApp/TradeDemo.xcodeproj             # iOS: run the TradeDemo scheme
 The Xcode project builds the shared code itself (a build phase runs
 `:demo:shared:embedAndSignAppleFrameworkForXcode`).
 
+In Android Studio or IntelliJ IDEA with the Kotlin Multiplatform plugin, both apps are in the
+run menu: `demo.androidApp`, and `demo.iosApp` (shared from `.run/`), which builds and runs the
+`TradeDemo` scheme on the simulator or device picked beside it.
+
 ## What it shows
 
 - **Screens**: `Analytics.screen` from one `TrackScreenView` composable at the top of each screen.
